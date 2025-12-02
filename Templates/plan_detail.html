@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="plan-detail">
+    <div class="container">
+        <h1>{{ plan.plan_name }}</h1>
+        <p class="carrier">{{ plan.carrier.carrier_name }}</p>
+        
+        <div class="detail-grid">
+            <div class="info">
+                <h2 class="price">${{ "%.2f"|format(plan.monthly_fee) }}/month</h2>
+                
+                <h3>Plan Details</h3>
+                <ul>
+                    <li><strong>Data:</strong> {% if plan.unlimited_data %}Unlimited{% else %}{{ plan.data_gb }}GB{% endif %}</li>
+                    <li><strong>Talk:</strong> {% if plan.unlimited_talk %}Unlimited{% else %}{{ plan.free_minutes }} minutes{% endif %}</li>
+                    <li><strong>Text:</strong> {% if plan.unlimited_text %}Unlimited{% else %}Limited{% endif %}</li>
+                    {% if not plan.unlimited_talk %}
+                    <li><strong>Additional Rate:</strong> ${{ "%.2f"|format(plan.additional_rate) }}/min</li>
+                    {% endif %}
+                </ul>
+
+                <h3>Coverage Areas</h3>
+                <ul>
+                    {% for area in areas %}
+                    <li>{{ area.city }}, {{ area.state }} ({{ area.coverage_rating }}/5 ⭐)</li>
+                    {% endfor %}
+                </ul>
+
+                <a href="{{ url_for('purchase', plan_id=plan.plan_id) }}" class="btn btn-primary btn-large">Purchase This Plan</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

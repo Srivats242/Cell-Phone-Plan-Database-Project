@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* Force 3-column grid for top picks */
+.plans-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2.5rem !important;
+    margin: 3rem auto !important;
+    max-width: 1400px !important;
+}
+
+@media (max-width: 1400px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .plans-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+
+<section class="hero">
+    <div class="container">
+        <h1>Find Your Perfect Cell Phone Plan</h1>
+        <p>Compare plans from top carriers and find the best deal for your needs</p>
+        <a href="{{ url_for('browse') }}" class="btn btn-primary">Browse All Plans</a>
+    </div>
+</section>
+
+<section class="featured">
+    <div class="container">
+        <h2>Top Picks</h2>
+        <div class="plans-grid">
+            {% for plan, count in top_plans %}
+            <div class="plan-card">
+                <h3>{{ plan.plan_name }}</h3>
+                <p class="carrier">{{ plan.carrier.carrier_name }}</p>
+                <p class="price">${{ "%.2f"|format(plan.monthly_fee) }}/mo</p>
+                <ul>
+                    <li>{% if plan.unlimited_data %}Unlimited Data{% else %}{{ plan.data_gb }}GB Data{% endif %}</li>
+                    <li>{% if plan.unlimited_talk %}Unlimited Talk{% else %}{{ plan.free_minutes }} minutes{% endif %}</li>
+                    <li>{% if plan.unlimited_text %}Unlimited Text{% endif %}</li>
+                </ul>
+                <div class="actions">
+                    <a href="{{ url_for('plan_detail', plan_id=plan.plan_id) }}" class="btn">View Details</a>
+                    <a href="{{ url_for('purchase', plan_id=plan.plan_id) }}" class="btn btn-primary">Purchase</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

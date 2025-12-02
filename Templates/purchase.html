@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="purchase">
+    <div class="container">
+        <h1>Purchase {{ plan.plan_name }}</h1>
+        <p class="plan-info">{{ plan.carrier.carrier_name }} - ${{ "%.2f"|format(plan.monthly_fee) }}/month</p>
+
+        <form method="POST" class="purchase-form">
+            <h2>Your Information</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" name="last_name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" name="phone">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label>State *</label>
+                    <input type="text" name="state" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Complete Purchase</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

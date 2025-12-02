@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* Force 3-column grid for browse plans */
+.plans-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2.5rem !important;
+    margin: 3rem auto !important;
+    max-width: 1400px !important;
+}
+
+@media (max-width: 1400px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .plans-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+
+<section class="browse">
+    <div class="container">
+        <h1>Browse Cell Phone Plans</h1>
+        
+        <!-- Filters -->
+        <form method="GET" class="filters">
+            <select name="carrier">
+                <option value="">All Carriers</option>
+                {% for carrier in carriers %}
+                    <option value="{{ carrier.carrier_name }}" {% if request.args.get('carrier') == carrier.carrier_name %}selected{% endif %}>
+                        {{ carrier.carrier_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="state">
+                <option value="">All States</option>
+                {% for state in states %}
+                    <option value="{{ state }}" {% if request.args.get('state') == state %}selected{% endif %}>
+                        {{ state }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input type="number" name="max_price" placeholder="Max Price" step="0.01" 
+                   value="{{ request.args.get('max_price', '') }}">
+
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+            <a href="{{ url_for('browse') }}" class="btn">Clear</a>
+        </form>
+
+        <!-- Plans List -->
+        <div class="plans-grid">
+            {% for plan in plans %}
+            <div class="plan-card">
+                <h3>{{ plan.plan_name }}</h3>
+                <p class="carrier">{{ plan.carrier.carrier_name }}</p>
+                <p class="price">${{ "%.2f"|format(plan.monthly_fee) }}/mo</p>
+                <ul>
+                    <li>{% if plan.unlimited_data %}Unlimited Data{% else %}{{ plan.data_gb }}GB Data{% endif %}</li>
+                    <li>{% if plan.unlimited_talk %}Unlimited Talk{% else %}{{ plan.free_minutes }} minutes{% endif %}</li>
+                    <li>{% if plan.unlimited_text %}Unlimited Text{% endif %}</li>
+                </ul>
+                <div class="actions">
+                    <a href="{{ url_for('plan_detail', plan_id=plan.plan_id) }}" class="btn">Details</a>
+                    <a href="{{ url_for('purchase', plan_id=plan.plan_id) }}" class="btn btn-primary">Purchase</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

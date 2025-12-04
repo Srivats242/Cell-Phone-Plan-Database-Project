@@ -40,11 +40,11 @@
             <div class="plan-card">
                 <h3>{{ plan.plan_name }}</h3>
                 <p class="carrier">{{ plan.carrier.carrier_name }}</p>
-                <p class="price">${{ "%.2f"|format(plan.monthly_fee) }}/mo</p>
+                <p class="price">${{ "%.2f"|format(plan.monthly_fee if plan.monthly_fee is not none else 0) }}/mo</p>
                 <ul>
-                    <li>{% if plan.unlimited_data %}Unlimited Data{% else %}{{ plan.data_gb }}GB Data{% endif %}</li>
-                    <li>{% if plan.unlimited_talk %}Unlimited Talk{% else %}{{ plan.free_minutes }} minutes{% endif %}</li>
-                    <li>{% if plan.unlimited_text %}Unlimited Text{% endif %}</li>
+                    <li>{% if plan.unlimited_data %}Unlimited Data{% else %}{{ plan.data_gb if plan.data_gb is not none else 0 }}GB Data{% endif %}</li>
+                    <li>{% if plan.unlimited_talk %}Unlimited Talk{% else %}{{ plan.free_minutes if plan.free_minutes is not none else 0 }} minutes{% endif %}</li>
+                    <li>{% if plan.unlimited_text %}Unlimited Text{% else %}{{ plan.free_text if plan.free_text is not none else 0 }}{% endif %}</li>
                 </ul>
                 <div class="actions">
                     <a href="{{ url_for('plan_detail', plan_id=plan.plan_id) }}" class="btn">View Details</a>

@@ -4,11 +4,23 @@
 <section class="purchase">
     <div class="container">
         <h1>Purchase {{ plan.plan_name }}</h1>
-        <p class="plan-info">{{ plan.carrier.carrier_name }} - ${{ "%.2f"|format(plan.monthly_fee) }}/month</p>
+        <p class="plan-info">{{ plan.carrier.carrier_name }} - ${{ "%.2f"|format(plan.monthly_fee if plan.monthly_fee is not none else 0) }}/month</p>
+
+        <ul class="plan-info">
+            <li><strong>Data:</strong> {% if plan.unlimited_data %}Unlimited{% else %}{{ plan.data_gb }}GB{% endif %}</li>
+            <li><strong>Talk:</strong> {% if plan.unlimited_talk %}Unlimited{% else %}{{ plan.free_minutes }} minutes{% endif %}</li>
+            <li><strong>Text:</strong> {% if plan.unlimited_text %}Unlimited{% else %}{{ plan.free_text }}{% endif %}</li>
+            <li><strong>Additional Data Rate:</strong> 
+                {% if plan.additional_data_rate is not none %}
+                    ${{ "%.2f"|format(plan.additional_data_rate) }}/GB
+                {% else %}
+                    N/A
+                {% endif %}
+            </li>
+        </ul>
 
         <form method="POST" class="purchase-form">
             <h2>Your Information</h2>
-            
             <div class="form-row">
                 <div class="form-group">
                     <label>First Name *</label>
